@@ -1,0 +1,46 @@
+rules:
+  - id: cryptoscan-ecdsa-keygen-cryptography
+    languages: [python]
+    severity: WARNING
+    message: >-
+      Elliptic-curve key generation detected (ECDSA/EC). EC discrete log is
+      broken by Shor's algorithm on a quantum computer.
+    metadata:
+      algorithm: ECDSA
+      primitive: signature
+      quantum_vulnerable: true
+      reason: "Elliptic-curve discrete log is broken by Shor's algorithm."
+      library: cryptography
+      family: ecdsa
+    patterns:
+      - pattern: cryptography.hazmat.primitives.asymmetric.ec.generate_private_key(...)
+
+  - id: cryptoscan-ecdsa-sign-cryptography
+    languages: [python]
+    severity: WARNING
+    message: >-
+      ECDSA signature operation detected. EC discrete log is quantum-vulnerable.
+    metadata:
+      algorithm: ECDSA
+      primitive: signature
+      quantum_vulnerable: true
+      reason: "Elliptic-curve discrete log is broken by Shor's algorithm."
+      library: cryptography
+      family: ecdsa
+    patterns:
+      - pattern: cryptography.hazmat.primitives.asymmetric.ec.ECDSA(...)
+
+  - id: cryptoscan-ecdsa-keygen-ecdsa-lib
+    languages: [python]
+    severity: WARNING
+    message: >-
+      ECDSA key generation detected (ecdsa library). EC discrete log is quantum-vulnerable.
+    metadata:
+      algorithm: ECDSA
+      primitive: signature
+      quantum_vulnerable: true
+      reason: "Elliptic-curve discrete log is broken by Shor's algorithm."
+      library: ecdsa
+      family: ecdsa
+    patterns:
+      - pattern: ecdsa.SigningKey.generate(...)

@@ -1,0 +1,45 @@
+rules:
+  # python-jose: jose.jwt.encode/decode and jose.jws.sign
+  - id: cryptoscan-jwt-asymmetric-jose
+    languages: [python]
+    severity: WARNING
+    message: >-
+      JWT/JWS signed with an asymmetric algorithm (python-jose) relying on RSA
+      or elliptic curves. Quantum-vulnerable. HMAC (HS*) is not affected.
+    metadata:
+      algorithm: JWT-asymmetric
+      primitive: signature
+      quantum_vulnerable: true
+      reason: "JWT RS*/PS*/ES*/EdDSA algorithms rely on RSA or EC, broken by Shor's algorithm."
+      library: python-jose
+      family: jwt
+    patterns:
+      - pattern-either:
+          - pattern: jose.jwt.encode(..., algorithm="$ALG", ...)
+          - pattern: jose.jwt.decode(..., algorithms=[..., "$ALG", ...], ...)
+          - pattern: jose.jws.sign(..., algorithm="$ALG", ...)
+      - metavariable-regex:
+          metavariable: $ALG
+          regex: ^(RS256|RS384|RS512|PS256|PS384|PS512|ES256|ES256K|ES384|ES512|EdDSA)$
+
+  # Authlib: algorithm lives in the JWS/JWT header dict's "alg" field.
+  - id: cryptoscan-jwt-asymmetric-authlib
+    languages: [python]
+    severity: WARNING
+    message: >-
+      JWT/JWS signed with an asymmetric algorithm (Authlib) relying on RSA or
+      elliptic curves. Quantum-vulnerable. HMAC (HS*) is not affected.
+    metadata:
+      algorithm: JWT-asymmetric
+      primitive: signature
+      quantum_vulnerable: true
+      reason: "JWT RS*/PS*/ES*/EdDSA algorithms rely on RSA or EC, broken by Shor's algorithm."
+      library: authlib
+      family: jwt
+    patterns:
+      - pattern-either:
+          - pattern: 'authlib.jose.jwt.encode({..., "alg": "$ALG"}, ...)'
+          - pattern: 'authlib.jose.jws.serialize_compact({..., "alg": "$ALG"}, ...)'
+      - metavariable-regex:
+          metavariable: $ALG
+          regex: ^(RS256|RS384|RS512|PS256|PS384|PS512|ES256|ES256K|ES384|ES512|EdDSA)$

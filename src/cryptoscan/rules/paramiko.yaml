@@ -1,0 +1,68 @@
+rules:
+  - id: cryptoscan-rsa-paramiko
+    languages: [python]
+    severity: WARNING
+    message: "Paramiko RSA host/user key. RSA is quantum-vulnerable."
+    metadata:
+      algorithm: RSA
+      primitive: signature
+      quantum_vulnerable: true
+      reason: "RSA relies on integer factorization, broken by Shor's algorithm."
+      library: paramiko
+      family: rsa
+    patterns:
+      - pattern-either:
+          - pattern: paramiko.RSAKey.generate(...)
+          - pattern: paramiko.RSAKey.from_private_key_file(...)
+          - pattern: paramiko.RSAKey.from_private_key(...)
+
+  - id: cryptoscan-dsa-paramiko
+    languages: [python]
+    severity: WARNING
+    message: "Paramiko DSA key. DSA is quantum-vulnerable."
+    metadata:
+      algorithm: DSA
+      primitive: signature
+      quantum_vulnerable: true
+      reason: "DSA relies on the discrete logarithm problem, broken by Shor's algorithm."
+      library: paramiko
+      family: dsa
+    patterns:
+      - pattern-either:
+          - pattern: paramiko.DSSKey.generate(...)
+          - pattern: paramiko.DSSKey.from_private_key_file(...)
+          - pattern: paramiko.DSSKey.from_private_key(...)
+
+  - id: cryptoscan-ecdsa-paramiko
+    languages: [python]
+    severity: WARNING
+    message: "Paramiko ECDSA key. EC discrete log is quantum-vulnerable."
+    metadata:
+      algorithm: ECDSA
+      primitive: signature
+      quantum_vulnerable: true
+      reason: "Elliptic-curve discrete log is broken by Shor's algorithm."
+      library: paramiko
+      family: ecdsa
+    patterns:
+      - pattern-either:
+          - pattern: paramiko.ECDSAKey.generate(...)
+          - pattern: paramiko.ECDSAKey.from_private_key_file(...)
+          - pattern: paramiko.ECDSAKey.from_private_key(...)
+
+  - id: cryptoscan-eddsa-paramiko
+    languages: [python]
+    severity: WARNING
+    message: "Paramiko Ed25519 key. Edwards-curve discrete log is quantum-vulnerable."
+    metadata:
+      algorithm: EdDSA
+      primitive: signature
+      quantum_vulnerable: true
+      reason: "Edwards-curve discrete log is broken by Shor's algorithm."
+      library: paramiko
+      family: eddsa
+    patterns:
+      - pattern-either:
+          - pattern: paramiko.Ed25519Key.from_private_key_file(...)
+          - pattern: paramiko.Ed25519Key.from_private_key(...)
+          - pattern: paramiko.Ed25519Key(...)

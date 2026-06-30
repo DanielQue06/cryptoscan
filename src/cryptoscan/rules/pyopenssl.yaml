@@ -1,0 +1,33 @@
+rules:
+  # pyOpenSSL generates keys via PKey.generate_key(TYPE_RSA|TYPE_DSA, bits).
+  # We gate on the qualified TYPE_* constant so the generic method name
+  # `generate_key` cannot match unrelated code.
+  - id: cryptoscan-rsa-keygen-pyopenssl
+    languages: [python]
+    severity: WARNING
+    message: >-
+      RSA key generation detected (pyOpenSSL). RSA is quantum-vulnerable.
+    metadata:
+      algorithm: RSA
+      primitive: pke
+      quantum_vulnerable: true
+      reason: "RSA relies on integer factorization, broken by Shor's algorithm."
+      library: pyopenssl
+      family: rsa
+    patterns:
+      - pattern: $K.generate_key(OpenSSL.crypto.TYPE_RSA, ...)
+
+  - id: cryptoscan-dsa-keygen-pyopenssl
+    languages: [python]
+    severity: WARNING
+    message: >-
+      DSA key generation detected (pyOpenSSL). DSA is quantum-vulnerable.
+    metadata:
+      algorithm: DSA
+      primitive: signature
+      quantum_vulnerable: true
+      reason: "DSA relies on the discrete logarithm problem, broken by Shor's algorithm."
+      library: pyopenssl
+      family: dsa
+    patterns:
+      - pattern: $K.generate_key(OpenSSL.crypto.TYPE_DSA, ...)

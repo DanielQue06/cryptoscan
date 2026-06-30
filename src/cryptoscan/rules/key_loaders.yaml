@@ -1,0 +1,22 @@
+rules:
+  # Loading an asymmetric private key implies ownership of RSA/DSA/EC/Ed key
+  # material — all classical and quantum-vulnerable. The specific family is not
+  # statically knowable here, so the algorithm is reported as generic.
+  - id: cryptoscan-asymmetric-key-load-cryptography
+    languages: [python]
+    severity: WARNING
+    message: >-
+      Asymmetric private key loaded (cryptography). RSA/DSA/EC/Ed key material is
+      quantum-vulnerable; the exact algorithm is determined at runtime.
+    metadata:
+      algorithm: asymmetric-key
+      primitive: pke
+      quantum_vulnerable: true
+      reason: "Loads a classical asymmetric private key (RSA/DSA/EC/Ed), all broken by Shor's algorithm."
+      library: cryptography
+      family: unknown
+    patterns:
+      - pattern-either:
+          - pattern: cryptography.hazmat.primitives.serialization.load_pem_private_key(...)
+          - pattern: cryptography.hazmat.primitives.serialization.load_der_private_key(...)
+          - pattern: cryptography.hazmat.primitives.serialization.load_ssh_private_key(...)

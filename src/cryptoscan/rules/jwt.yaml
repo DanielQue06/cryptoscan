@@ -1,0 +1,29 @@
+rules:
+  # JWT algorithms that imply RSA or EC under the hood.
+  #   RS*/PS* -> RSA, ES* -> ECDSA, EdDSA -> Ed25519/Ed448.
+  # HS* (HMAC) is symmetric and NOT flagged.
+  - id: cryptoscan-jwt-asymmetric-alg
+    languages: [python]
+    severity: WARNING
+    message: >-
+      JWT signed with an asymmetric algorithm that relies on RSA or elliptic
+      curves (quantum-vulnerable). HMAC (HS*) algorithms are not affected.
+    metadata:
+      algorithm: JWT-asymmetric
+      primitive: signature
+      quantum_vulnerable: true
+      reason: "JWT RS*/PS*/ES*/EdDSA algorithms rely on RSA or EC, broken by Shor's algorithm."
+      library: pyjwt
+      family: jwt
+    patterns:
+      - pattern-either:
+          # keyword form: jwt.encode(payload, key, algorithm="RS256")
+          - pattern: jwt.encode(..., algorithm="$ALG", ...)
+          - pattern: jwt.encode(..., algorithms=[..., "$ALG", ...], ...)
+          - pattern: jwt.decode(..., algorithms=[..., "$ALG", ...], ...)
+          # positional form: jwt.encode(payload, key, "RS256")
+          - pattern: jwt.encode($P, $K, "$ALG", ...)
+          - pattern: jwt.decode($T, $K, ["$ALG"], ...)
+      - metavariable-regex:
+          metavariable: $ALG
+          regex: ^(RS256|RS384|RS512|PS256|PS384|PS512|ES256|ES256K|ES384|ES512|EdDSA)$

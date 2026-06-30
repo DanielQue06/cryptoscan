@@ -1,0 +1,33 @@
+rules:
+  - id: cryptoscan-dsa-keygen-cryptography
+    languages: [python]
+    severity: WARNING
+    message: >-
+      DSA key generation detected. DSA security rests on the discrete logarithm
+      problem, which Shor's algorithm breaks on a quantum computer.
+    metadata:
+      algorithm: DSA
+      primitive: signature
+      quantum_vulnerable: true
+      reason: "DSA relies on the discrete logarithm problem, broken by Shor's algorithm."
+      library: cryptography
+      family: dsa
+    patterns:
+      - pattern: cryptography.hazmat.primitives.asymmetric.dsa.generate_private_key(...)
+
+  - id: cryptoscan-dsa-keygen-pycryptodome
+    languages: [python]
+    severity: WARNING
+    message: >-
+      DSA key generation detected (pycryptodome/PyCrypto). DSA is quantum-vulnerable.
+    metadata:
+      algorithm: DSA
+      primitive: signature
+      quantum_vulnerable: true
+      reason: "DSA relies on the discrete logarithm problem, broken by Shor's algorithm."
+      library: pycryptodome
+      family: dsa
+    patterns:
+      - pattern-either:
+          - pattern: Crypto.PublicKey.DSA.generate(...)
+          - pattern: Cryptodome.PublicKey.DSA.generate(...)

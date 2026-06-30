@@ -1,0 +1,16 @@
+__pycache__/
+*.py[cod]
+*.egg-info/
+build/
+dist/
+.eggs/
+.pytest_cache/
+.venv/
+venv/
+# scan artifacts (but keep the committed sample outputs under examples/)
+/cbom.json
+/report.md
+out.txt
+sg.json
+sg.err
+.semgrep/

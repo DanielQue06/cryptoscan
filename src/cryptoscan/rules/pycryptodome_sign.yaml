@@ -1,0 +1,36 @@
+rules:
+  - id: cryptoscan-rsa-sign-pycryptodome
+    languages: [python]
+    severity: WARNING
+    message: "RSA signature scheme (pycryptodome). RSA is quantum-vulnerable."
+    metadata:
+      algorithm: RSA
+      primitive: signature
+      quantum_vulnerable: true
+      reason: "RSA relies on integer factorization, broken by Shor's algorithm."
+      library: pycryptodome
+      family: rsa
+    patterns:
+      - pattern-either:
+          - pattern: Crypto.Signature.pkcs1_15.new(...)
+          - pattern: Crypto.Signature.pss.new(...)
+          - pattern: Cryptodome.Signature.pkcs1_15.new(...)
+          - pattern: Cryptodome.Signature.pss.new(...)
+
+  - id: cryptoscan-ecdsa-dss-pycryptodome
+    languages: [python]
+    severity: WARNING
+    message: >-
+      DSS signature scheme (pycryptodome), used with ECDSA or DSA keys. Both
+      rely on the discrete logarithm problem and are quantum-vulnerable.
+    metadata:
+      algorithm: ECDSA
+      primitive: signature
+      quantum_vulnerable: true
+      reason: "ECDSA/DSA (DSS) rely on the discrete logarithm problem, broken by Shor's algorithm."
+      library: pycryptodome
+      family: ecdsa
+    patterns:
+      - pattern-either:
+          - pattern: Crypto.Signature.DSS.new(...)
+          - pattern: Cryptodome.Signature.DSS.new(...)

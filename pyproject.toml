@@ -1,0 +1,45 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "cryptoscan"
+version = "0.1.0"
+description = "Cryptographic discovery scanner: find quantum-vulnerable cryptography in your code and emit a CycloneDX CBOM."
+readme = "README.md"
+requires-python = ">=3.9"
+license = { text = "MIT" }
+authors = [{ name = "cryptoscan contributors" }]
+keywords = ["pqc", "post-quantum", "cbom", "cyclonedx", "semgrep", "cryptography", "sbom"]
+classifiers = [
+  "Programming Language :: Python :: 3",
+  "License :: OSI Approved :: MIT License",
+  "Topic :: Security :: Cryptography",
+]
+dependencies = [
+  "semgrep>=1.50",
+  "cyclonedx-python-lib>=8,<10",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=7", "pytest-xdist>=3"]
+
+[project.scripts]
+cryptoscan = "cryptoscan.cli:main"
+
+[project.urls]
+Homepage = "https://github.com/your-org/cryptoscan"
+Issues = "https://github.com/your-org/cryptoscan/issues"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+
+[tool.setuptools]
+package-dir = { "" = "src" }
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+# Ship the semgrep rule pack inside the wheel.
+[tool.setuptools.package-data]
+cryptoscan = ["rules/*.yaml", "rules/*.yml"]

@@ -1,0 +1,50 @@
+rules:
+  - id: cryptoscan-dh-cryptography
+    languages: [python]
+    severity: WARNING
+    message: >-
+      Finite-field Diffie-Hellman key agreement detected. DH relies on the
+      discrete logarithm problem, broken by Shor's algorithm.
+    metadata:
+      algorithm: DH
+      primitive: key-agree
+      quantum_vulnerable: true
+      reason: "Diffie-Hellman relies on the discrete logarithm problem, broken by Shor's algorithm."
+      library: cryptography
+      family: dh
+    patterns:
+      - pattern-either:
+          - pattern: cryptography.hazmat.primitives.asymmetric.dh.generate_parameters(...)
+          - pattern: cryptography.hazmat.primitives.asymmetric.dh.DHParameterNumbers(...)
+
+  - id: cryptoscan-ecdh-cryptography
+    languages: [python]
+    severity: WARNING
+    message: >-
+      ECDH key agreement detected. EC discrete log is broken by Shor's algorithm.
+    metadata:
+      algorithm: ECDH
+      primitive: key-agree
+      quantum_vulnerable: true
+      reason: "Elliptic-curve Diffie-Hellman relies on EC discrete log, broken by Shor's algorithm."
+      library: cryptography
+      family: ecdh
+    patterns:
+      - pattern: cryptography.hazmat.primitives.asymmetric.ec.ECDH(...)
+
+  - id: cryptoscan-x25519-x448-cryptography
+    languages: [python]
+    severity: WARNING
+    message: >-
+      X25519/X448 key agreement detected. Curve discrete log is broken by Shor's algorithm.
+    metadata:
+      algorithm: ECDH
+      primitive: key-agree
+      quantum_vulnerable: true
+      reason: "X25519/X448 ECDH relies on curve discrete log, broken by Shor's algorithm."
+      library: cryptography
+      family: ecdh
+    patterns:
+      - pattern-either:
+          - pattern: cryptography.hazmat.primitives.asymmetric.x25519.X25519PrivateKey.generate(...)
+          - pattern: cryptography.hazmat.primitives.asymmetric.x448.X448PrivateKey.generate(...)

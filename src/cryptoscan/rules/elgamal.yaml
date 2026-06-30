@@ -1,0 +1,18 @@
+rules:
+  - id: cryptoscan-elgamal-pycryptodome
+    languages: [python]
+    severity: WARNING
+    message: >-
+      ElGamal key generation detected. ElGamal relies on the discrete logarithm
+      problem, broken by Shor's algorithm.
+    metadata:
+      algorithm: ElGamal
+      primitive: pke
+      quantum_vulnerable: true
+      reason: "ElGamal relies on the discrete logarithm problem, broken by Shor's algorithm."
+      library: pycryptodome
+      family: elgamal
+    patterns:
+      - pattern-either:
+          - pattern: Crypto.PublicKey.ElGamal.generate(...)
+          - pattern: Cryptodome.PublicKey.ElGamal.generate(...)

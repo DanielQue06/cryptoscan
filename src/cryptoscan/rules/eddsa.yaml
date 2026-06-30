@@ -1,0 +1,33 @@
+rules:
+  - id: cryptoscan-eddsa-keygen-cryptography
+    languages: [python]
+    severity: WARNING
+    message: >-
+      EdDSA key generation detected (Ed25519/Ed448). Edwards-curve discrete log
+      is broken by Shor's algorithm on a quantum computer.
+    metadata:
+      algorithm: EdDSA
+      primitive: signature
+      quantum_vulnerable: true
+      reason: "Edwards-curve discrete log is broken by Shor's algorithm."
+      library: cryptography
+      family: eddsa
+    patterns:
+      - pattern-either:
+          - pattern: cryptography.hazmat.primitives.asymmetric.ed25519.Ed25519PrivateKey.generate(...)
+          - pattern: cryptography.hazmat.primitives.asymmetric.ed448.Ed448PrivateKey.generate(...)
+
+  - id: cryptoscan-eddsa-keygen-pynacl
+    languages: [python]
+    severity: WARNING
+    message: >-
+      Ed25519 signing key detected (PyNaCl). Edwards-curve discrete log is quantum-vulnerable.
+    metadata:
+      algorithm: EdDSA
+      primitive: signature
+      quantum_vulnerable: true
+      reason: "Edwards-curve discrete log is broken by Shor's algorithm."
+      library: pynacl
+      family: eddsa
+    patterns:
+      - pattern: nacl.signing.SigningKey.generate(...)
