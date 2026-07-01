@@ -1,7 +1,7 @@
 # Cryptographic Discovery Report
 
 - **Target:** `tests/fixtures/sample_repo`
-- **Generated:** 2026-06-29 17:34 UTC
+- **Generated:** 2026-07-01 12:12 UTC
 - **Tool:** cryptoscan 0.1.0
 - **Total findings:** 8 (8 in source, 0 from dependencies)
 

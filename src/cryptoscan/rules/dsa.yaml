@@ -1,5 +1,5 @@
 rules:
-  - id: cryptoscan-dsa-keygen-cryptography
+  - id: cryptohound-dsa-keygen-cryptography
     languages: [python]
     severity: WARNING
     message: >-
@@ -15,7 +15,7 @@ rules:
     patterns:
       - pattern: cryptography.hazmat.primitives.asymmetric.dsa.generate_private_key(...)
 
-  - id: cryptoscan-dsa-keygen-pycryptodome
+  - id: cryptohound-dsa-keygen-pycryptodome
     languages: [python]
     severity: WARNING
     message: >-

@@ -19,7 +19,7 @@ _FAIL_ORDER = {lvl: i for i, lvl in enumerate(LEVELS)}
 
 def build_parser() -> argparse.ArgumentParser:
     p = argparse.ArgumentParser(
-        prog="cryptoscan",
+        prog="cryptohound",
         description="Find quantum-vulnerable cryptography in a repository and "
                     "emit a CycloneDX CBOM plus a human-readable report.",
     )

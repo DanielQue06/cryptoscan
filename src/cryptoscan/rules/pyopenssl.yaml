@@ -2,7 +2,7 @@ rules:
   # pyOpenSSL generates keys via PKey.generate_key(TYPE_RSA|TYPE_DSA, bits).
   # We gate on the qualified TYPE_* constant so the generic method name
   # `generate_key` cannot match unrelated code.
-  - id: cryptoscan-rsa-keygen-pyopenssl
+  - id: cryptohound-rsa-keygen-pyopenssl
     languages: [python]
     severity: WARNING
     message: >-
@@ -17,7 +17,7 @@ rules:
     patterns:
       - pattern: $K.generate_key(OpenSSL.crypto.TYPE_RSA, ...)
 
-  - id: cryptoscan-dsa-keygen-pyopenssl
+  - id: cryptohound-dsa-keygen-pyopenssl
     languages: [python]
     severity: WARNING
     message: >-

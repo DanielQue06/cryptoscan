@@ -1,5 +1,5 @@
 rules:
-  - id: cryptoscan-rsa-sign-pycryptodome
+  - id: cryptohound-rsa-sign-pycryptodome
     languages: [python]
     severity: WARNING
     message: "RSA signature scheme (pycryptodome). RSA is quantum-vulnerable."
@@ -17,7 +17,7 @@ rules:
           - pattern: Cryptodome.Signature.pkcs1_15.new(...)
           - pattern: Cryptodome.Signature.pss.new(...)
 
-  - id: cryptoscan-ecdsa-dss-pycryptodome
+  - id: cryptohound-ecdsa-dss-pycryptodome
     languages: [python]
     severity: WARNING
     message: >-

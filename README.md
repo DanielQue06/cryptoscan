@@ -1,11 +1,11 @@
-# cryptoscan
+# cryptohound
 
 A cryptographic discovery scanner for the post-quantum migration. Point it at a
 Python repository and it finds every use of cryptography that a future quantum
 computer could break, then emits a **CycloneDX 1.6 CBOM** (cryptographic bill of
 materials) and a **human-readable report**.
 
-> **This finds problems. It does not fix them.** cryptoscan is the
+> **This finds problems. It does not fix them.** cryptohound is the
 > "you can't migrate what you can't see" step: discovery and reporting only. It
 > does not change your code, manage keys, or perform a migration.
 
@@ -33,7 +33,7 @@ libraries as a second, lower-confidence signal.
 
 Rules are **fully qualified**, so Semgrep's import resolution only matches genuine
 crypto-library calls — a local variable named `rsa` or a generic `generate_key()`
-method is never flagged. On a labeled benchmark cryptoscan scores **100% precision
+method is never flagged. On a labeled benchmark cryptohound scores **100% precision
 and 100% recall**, and on a corpus of 107 real repositories it produced **zero
 false positives**; see [EVALUATION.md](EVALUATION.md).
 
@@ -45,11 +45,11 @@ hashing. JWT **HS\*** (HMAC) algorithms are likewise not flagged.
 
 ## Install
 
-cryptoscan uses [Semgrep](https://semgrep.dev) as its detection engine, which is
+cryptohound uses [Semgrep](https://semgrep.dev) as its detection engine, which is
 installed as a dependency.
 
 ```bash
-pip install cryptoscan        # from a release
+pip install cryptohound        # from a release
 # or, from a clone:
 pip install -e .
 ```
@@ -59,7 +59,7 @@ Requires Python 3.9+.
 ## Usage
 
 ```bash
-cryptoscan path/to/repo
+cryptohound path/to/repo
 ```
 
 This writes `cbom.json` and `report.md` to the current directory and prints a
@@ -92,8 +92,8 @@ Found 7 quantum-vulnerable crypto asset(s):
 ### Use in CI
 
 ```yaml
-- run: pip install cryptoscan
-- run: cryptoscan . --format json --fail-on-severity high
+- run: pip install cryptohound
+- run: cryptohound . --format json --fail-on-severity high
 ```
 
 The command exits `1` when a finding meets the threshold, failing the build.
@@ -104,7 +104,7 @@ The command exits `1` when a finding meets the threshold, failing the build.
 
 A valid CycloneDX 1.6 BOM. Each finding is a component of type
 `cryptographic-asset` with `cryptoProperties` (primitive, curve, key size) and
-cryptoscan metadata under `properties`:
+cryptohound metadata under `properties`:
 
 ```json
 {
@@ -115,11 +115,11 @@ cryptoscan metadata under `properties`:
     "algorithmProperties": { "primitive": "pke", "classicalSecurityLevel": 2048 }
   },
   "properties": [
-    { "name": "cryptoscan:quantum_vulnerable", "value": "true" },
-    { "name": "cryptoscan:quantum_reason", "value": "RSA relies on integer factorization, broken by Shor's algorithm." },
-    { "name": "cryptoscan:severity", "value": "medium" },
-    { "name": "cryptoscan:severity_reason", "value": "..." },
-    { "name": "cryptoscan:location", "value": "keys.py:9" }
+    { "name": "cryptohound:quantum_vulnerable", "value": "true" },
+    { "name": "cryptohound:quantum_reason", "value": "RSA relies on integer factorization, broken by Shor's algorithm." },
+    { "name": "cryptohound:severity", "value": "medium" },
+    { "name": "cryptohound:severity_reason", "value": "..." },
+    { "name": "cryptohound:location", "value": "keys.py:9" }
   ]
 }
 ```
@@ -132,7 +132,7 @@ SLH-DSA).
 
 ## How severity is decided
 
-True data-sensitivity needs human judgment, so cryptoscan does **not** guess it.
+True data-sensitivity needs human judgment, so cryptohound does **not** guess it.
 Severity is an explainable heuristic built only from signals the tool can
 observe, and the reasoning is always emitted alongside the level:
 
@@ -147,13 +147,13 @@ Treat the ranking as a starting point for triage, not a verdict.
 
 ## Extending the rules
 
-Detection rules live in `src/cryptoscan/rules/` as standard Semgrep YAML, one
+Detection rules live in `src/cryptohound/rules/` as standard Semgrep YAML, one
 file per algorithm family. To add coverage, drop in a new rule with this
 metadata block and it flows through to the CBOM and report automatically:
 
 ```yaml
 rules:
-  - id: cryptoscan-<family>-<context>
+  - id: cryptohound-<family>-<context>
     languages: [python]
     severity: WARNING
     message: "..."
@@ -209,7 +209,7 @@ SHA-2, HMAC, Fernet, locally-named variables), CLI flags and exit codes,
 dependency parsing, the severity heuristic, CycloneDX 1.6 validity, and a
 benchmark regression gate.
 
-cryptoscan is validated two ways — a labeled benchmark and a corpus of 107 real
+cryptohound is validated two ways — a labeled benchmark and a corpus of 107 real
 repositories; see [EVALUATION.md](EVALUATION.md) for the precision/recall and
 false-negative analysis.
 

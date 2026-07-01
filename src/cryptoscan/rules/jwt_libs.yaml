@@ -1,6 +1,6 @@
 rules:
   # python-jose: jose.jwt.encode/decode and jose.jws.sign
-  - id: cryptoscan-jwt-asymmetric-jose
+  - id: cryptohound-jwt-asymmetric-jose
     languages: [python]
     severity: WARNING
     message: >-
@@ -23,7 +23,7 @@ rules:
           regex: ^(RS256|RS384|RS512|PS256|PS384|PS512|ES256|ES256K|ES384|ES512|EdDSA)$
 
   # Authlib: algorithm lives in the JWS/JWT header dict's "alg" field.
-  - id: cryptoscan-jwt-asymmetric-authlib
+  - id: cryptohound-jwt-asymmetric-authlib
     languages: [python]
     severity: WARNING
     message: >-

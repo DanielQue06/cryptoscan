@@ -15,43 +15,43 @@
       "name": "DH-2048",
       "properties": [
         {
-          "name": "cryptoscan:detection",
+          "name": "cryptohound:detection",
           "value": "source"
         },
         {
-          "name": "cryptoscan:evidence",
+          "name": "cryptohound:evidence",
           "value": "return dh.generate_parameters(generator=2, key_size=2048)"
         },
         {
-          "name": "cryptoscan:family",
+          "name": "cryptohound:family",
           "value": "dh"
         },
         {
-          "name": "cryptoscan:library",
+          "name": "cryptohound:library",
           "value": "cryptography"
         },
         {
-          "name": "cryptoscan:location",
+          "name": "cryptohound:location",
           "value": "tests/fixtures/sample_repo/keys.py:30"
         },
         {
-          "name": "cryptoscan:quantum_reason",
+          "name": "cryptohound:quantum_reason",
           "value": "Diffie-Hellman relies on the discrete logarithm problem, broken by Shor's algorithm."
         },
         {
-          "name": "cryptoscan:quantum_vulnerable",
+          "name": "cryptohound:quantum_vulnerable",
           "value": "true"
         },
         {
-          "name": "cryptoscan:severity",
+          "name": "cryptohound:severity",
           "value": "critical"
         },
         {
-          "name": "cryptoscan:severity_reason",
+          "name": "cryptohound:severity_reason",
           "value": "key agreement is exposed to harvest-now-decrypt-later: traffic captured today can be decrypted retroactively; found in first-party source; 2048-bit key (below 112-bit security margin long term); relies on third-party crypto library 'cryptography'"
         },
         {
-          "name": "cryptoscan:severity_score",
+          "name": "cryptohound:severity_score",
           "value": "6"
         }
       ],
@@ -72,43 +72,43 @@
       "name": "DSA-2048",
       "properties": [
         {
-          "name": "cryptoscan:detection",
+          "name": "cryptohound:detection",
           "value": "source"
         },
         {
-          "name": "cryptoscan:evidence",
+          "name": "cryptohound:evidence",
           "value": "return dsa.generate_private_key(key_size=2048)"
         },
         {
-          "name": "cryptoscan:family",
+          "name": "cryptohound:family",
           "value": "dsa"
         },
         {
-          "name": "cryptoscan:library",
+          "name": "cryptohound:library",
           "value": "cryptography"
         },
         {
-          "name": "cryptoscan:location",
+          "name": "cryptohound:location",
           "value": "tests/fixtures/sample_repo/keys.py:15"
         },
         {
-          "name": "cryptoscan:quantum_reason",
+          "name": "cryptohound:quantum_reason",
           "value": "DSA relies on the discrete logarithm problem, broken by Shor's algorithm."
         },
         {
-          "name": "cryptoscan:quantum_vulnerable",
+          "name": "cryptohound:quantum_vulnerable",
           "value": "true"
         },
         {
-          "name": "cryptoscan:severity",
+          "name": "cryptohound:severity",
           "value": "high"
         },
         {
-          "name": "cryptoscan:severity_reason",
+          "name": "cryptohound:severity_reason",
           "value": "signing can be forged once the underlying curve/modulus is broken; found in first-party source; 2048-bit key (below 112-bit security margin long term); relies on third-party crypto library 'cryptography'"
         },
         {
-          "name": "cryptoscan:severity_score",
+          "name": "cryptohound:severity_score",
           "value": "5"
         }
       ],
@@ -130,43 +130,43 @@
       "name": "ECDSA-256",
       "properties": [
         {
-          "name": "cryptoscan:detection",
+          "name": "cryptohound:detection",
           "value": "source"
         },
         {
-          "name": "cryptoscan:evidence",
+          "name": "cryptohound:evidence",
           "value": "return ec.generate_private_key(ec.SECP256R1())"
         },
         {
-          "name": "cryptoscan:family",
+          "name": "cryptohound:family",
           "value": "ecdsa"
         },
         {
-          "name": "cryptoscan:library",
+          "name": "cryptohound:library",
           "value": "cryptography"
         },
         {
-          "name": "cryptoscan:location",
+          "name": "cryptohound:location",
           "value": "tests/fixtures/sample_repo/keys.py:20"
         },
         {
-          "name": "cryptoscan:quantum_reason",
+          "name": "cryptohound:quantum_reason",
           "value": "Elliptic-curve discrete log is broken by Shor's algorithm."
         },
         {
-          "name": "cryptoscan:quantum_vulnerable",
+          "name": "cryptohound:quantum_vulnerable",
           "value": "true"
         },
         {
-          "name": "cryptoscan:severity",
+          "name": "cryptohound:severity",
           "value": "high"
         },
         {
-          "name": "cryptoscan:severity_reason",
+          "name": "cryptohound:severity_reason",
           "value": "signing can be forged once the underlying curve/modulus is broken; found in first-party source; 256-bit parameter; relies on third-party crypto library 'cryptography'"
         },
         {
-          "name": "cryptoscan:severity_score",
+          "name": "cryptohound:severity_score",
           "value": "4"
         }
       ],
@@ -188,43 +188,43 @@
       "name": "EdDSA-256",
       "properties": [
         {
-          "name": "cryptoscan:detection",
+          "name": "cryptohound:detection",
           "value": "source"
         },
         {
-          "name": "cryptoscan:evidence",
+          "name": "cryptohound:evidence",
           "value": "return ed25519.Ed25519PrivateKey.generate()"
         },
         {
-          "name": "cryptoscan:family",
+          "name": "cryptohound:family",
           "value": "eddsa"
         },
         {
-          "name": "cryptoscan:library",
+          "name": "cryptohound:library",
           "value": "cryptography"
         },
         {
-          "name": "cryptoscan:location",
+          "name": "cryptohound:location",
           "value": "tests/fixtures/sample_repo/keys.py:25"
         },
         {
-          "name": "cryptoscan:quantum_reason",
+          "name": "cryptohound:quantum_reason",
           "value": "Edwards-curve discrete log is broken by Shor's algorithm."
         },
         {
-          "name": "cryptoscan:quantum_vulnerable",
+          "name": "cryptohound:quantum_vulnerable",
           "value": "true"
         },
         {
-          "name": "cryptoscan:severity",
+          "name": "cryptohound:severity",
           "value": "high"
         },
         {
-          "name": "cryptoscan:severity_reason",
+          "name": "cryptohound:severity_reason",
           "value": "signing can be forged once the underlying curve/modulus is broken; found in first-party source; 256-bit parameter; relies on third-party crypto library 'cryptography'"
         },
         {
-          "name": "cryptoscan:severity_score",
+          "name": "cryptohound:severity_score",
           "value": "4"
         }
       ],
@@ -244,43 +244,43 @@
       "name": "JWT-asymmetric",
       "properties": [
         {
-          "name": "cryptoscan:detection",
+          "name": "cryptohound:detection",
           "value": "source"
         },
         {
-          "name": "cryptoscan:evidence",
+          "name": "cryptohound:evidence",
           "value": "return jwt.encode(payload, private_key, algorithm=\"RS256\")"
         },
         {
-          "name": "cryptoscan:family",
+          "name": "cryptohound:family",
           "value": "jwt"
         },
         {
-          "name": "cryptoscan:library",
+          "name": "cryptohound:library",
           "value": "pyjwt"
         },
         {
-          "name": "cryptoscan:location",
+          "name": "cryptohound:location",
           "value": "tests/fixtures/sample_repo/tokens.py:8"
         },
         {
-          "name": "cryptoscan:quantum_reason",
+          "name": "cryptohound:quantum_reason",
           "value": "JWT RS*/PS*/ES*/EdDSA algorithms rely on RSA or EC, broken by Shor's algorithm."
         },
         {
-          "name": "cryptoscan:quantum_vulnerable",
+          "name": "cryptohound:quantum_vulnerable",
           "value": "true"
         },
         {
-          "name": "cryptoscan:severity",
+          "name": "cryptohound:severity",
           "value": "high"
         },
         {
-          "name": "cryptoscan:severity_reason",
+          "name": "cryptohound:severity_reason",
           "value": "signing can be forged once the underlying curve/modulus is broken; found in first-party source; key size not statically determinable; relies on third-party crypto library 'pyjwt'"
         },
         {
-          "name": "cryptoscan:severity_score",
+          "name": "cryptohound:severity_score",
           "value": "4"
         }
       ],
@@ -300,43 +300,43 @@
       "name": "JWT-asymmetric",
       "properties": [
         {
-          "name": "cryptoscan:detection",
+          "name": "cryptohound:detection",
           "value": "source"
         },
         {
-          "name": "cryptoscan:evidence",
+          "name": "cryptohound:evidence",
           "value": "return jwt.encode(payload, private_key, \"RS256\")"
         },
         {
-          "name": "cryptoscan:family",
+          "name": "cryptohound:family",
           "value": "jwt"
         },
         {
-          "name": "cryptoscan:library",
+          "name": "cryptohound:library",
           "value": "pyjwt"
         },
         {
-          "name": "cryptoscan:location",
+          "name": "cryptohound:location",
           "value": "tests/fixtures/sample_repo/tokens.py:18"
         },
         {
-          "name": "cryptoscan:quantum_reason",
+          "name": "cryptohound:quantum_reason",
           "value": "JWT RS*/PS*/ES*/EdDSA algorithms rely on RSA or EC, broken by Shor's algorithm."
         },
         {
-          "name": "cryptoscan:quantum_vulnerable",
+          "name": "cryptohound:quantum_vulnerable",
           "value": "true"
         },
         {
-          "name": "cryptoscan:severity",
+          "name": "cryptohound:severity",
           "value": "high"
         },
         {
-          "name": "cryptoscan:severity_reason",
+          "name": "cryptohound:severity_reason",
           "value": "signing can be forged once the underlying curve/modulus is broken; found in first-party source; key size not statically determinable; relies on third-party crypto library 'pyjwt'"
         },
         {
-          "name": "cryptoscan:severity_score",
+          "name": "cryptohound:severity_score",
           "value": "4"
         }
       ],
@@ -356,43 +356,43 @@
       "name": "RSA",
       "properties": [
         {
-          "name": "cryptoscan:detection",
+          "name": "cryptohound:detection",
           "value": "source"
         },
         {
-          "name": "cryptoscan:evidence",
+          "name": "cryptohound:evidence",
           "value": "return key.sign(message, padding.PSS(mgf=padding.MGF1(hashes.SHA256()),"
         },
         {
-          "name": "cryptoscan:family",
+          "name": "cryptohound:family",
           "value": "rsa"
         },
         {
-          "name": "cryptoscan:library",
+          "name": "cryptohound:library",
           "value": "cryptography"
         },
         {
-          "name": "cryptoscan:location",
+          "name": "cryptohound:location",
           "value": "tests/fixtures/sample_repo/keys.py:34"
         },
         {
-          "name": "cryptoscan:quantum_reason",
+          "name": "cryptohound:quantum_reason",
           "value": "RSA relies on integer factorization, broken by Shor's algorithm."
         },
         {
-          "name": "cryptoscan:quantum_vulnerable",
+          "name": "cryptohound:quantum_vulnerable",
           "value": "true"
         },
         {
-          "name": "cryptoscan:severity",
+          "name": "cryptohound:severity",
           "value": "high"
         },
         {
-          "name": "cryptoscan:severity_reason",
+          "name": "cryptohound:severity_reason",
           "value": "signing can be forged once the underlying curve/modulus is broken; found in first-party source; key size not statically determinable; relies on third-party crypto library 'cryptography'"
         },
         {
-          "name": "cryptoscan:severity_score",
+          "name": "cryptohound:severity_score",
           "value": "4"
         }
       ],
@@ -413,43 +413,43 @@
       "name": "RSA-2048",
       "properties": [
         {
-          "name": "cryptoscan:detection",
+          "name": "cryptohound:detection",
           "value": "source"
         },
         {
-          "name": "cryptoscan:evidence",
+          "name": "cryptohound:evidence",
           "value": "return rsa.generate_private_key(public_exponent=65537, key_size=2048)"
         },
         {
-          "name": "cryptoscan:family",
+          "name": "cryptohound:family",
           "value": "rsa"
         },
         {
-          "name": "cryptoscan:library",
+          "name": "cryptohound:library",
           "value": "cryptography"
         },
         {
-          "name": "cryptoscan:location",
+          "name": "cryptohound:location",
           "value": "tests/fixtures/sample_repo/keys.py:10"
         },
         {
-          "name": "cryptoscan:quantum_reason",
+          "name": "cryptohound:quantum_reason",
           "value": "RSA relies on integer factorization, broken by Shor's algorithm."
         },
         {
-          "name": "cryptoscan:quantum_vulnerable",
+          "name": "cryptohound:quantum_vulnerable",
           "value": "true"
         },
         {
-          "name": "cryptoscan:severity",
+          "name": "cryptohound:severity",
           "value": "high"
         },
         {
-          "name": "cryptoscan:severity_reason",
+          "name": "cryptohound:severity_reason",
           "value": "public-key encryption protects confidentiality that breaks retroactively; found in first-party source; 2048-bit key (below 112-bit security margin long term); relies on third-party crypto library 'cryptography'"
         },
         {
-          "name": "cryptoscan:severity_score",
+          "name": "cryptohound:severity_score",
           "value": "5"
         }
       ],
@@ -503,13 +503,13 @@
     },
     "properties": [
       {
-        "name": "cryptoscan:tool_version",
+        "name": "cryptohound:tool_version",
         "value": "0.1.0"
       }
     ],
-    "timestamp": "2026-06-29T17:34:12.342860+00:00"
+    "timestamp": "2026-07-01T12:12:40.746397+00:00"
   },
-  "serialNumber": "urn:uuid:b546311d-4426-43f5-8a24-bf35297d6695",
+  "serialNumber": "urn:uuid:1a513b5e-378e-46c0-8985-0c6f3df58d54",
   "version": 1,
   "$schema": "http://cyclonedx.org/schema/bom-1.6.schema.json",
   "bomFormat": "CycloneDX",

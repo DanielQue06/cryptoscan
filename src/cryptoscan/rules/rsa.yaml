@@ -3,7 +3,7 @@ rules:
   # Patterns are fully qualified: Semgrep resolves imports, so these match
   # `from cryptography.hazmat.primitives.asymmetric import rsa; rsa.generate...`
   # but do NOT match an unrelated local object that happens to be named `rsa`.
-  - id: cryptoscan-rsa-keygen-cryptography
+  - id: cryptohound-rsa-keygen-cryptography
     languages: [python]
     severity: WARNING
     message: >-
@@ -20,7 +20,7 @@ rules:
       - pattern: cryptography.hazmat.primitives.asymmetric.rsa.generate_private_key(...)
 
   # ---- pycryptodome / PyCrypto ----
-  - id: cryptoscan-rsa-keygen-pycryptodome
+  - id: cryptohound-rsa-keygen-pycryptodome
     languages: [python]
     severity: WARNING
     message: >-
@@ -38,7 +38,7 @@ rules:
           - pattern: Cryptodome.PublicKey.RSA.generate(...)
 
   # ---- rsa (stand-alone library) ----
-  - id: cryptoscan-rsa-keygen-rsa-lib
+  - id: cryptohound-rsa-keygen-rsa-lib
     languages: [python]
     severity: WARNING
     message: >-
@@ -54,7 +54,7 @@ rules:
       - pattern: rsa.newkeys(...)
 
   # ---- RSA padding / sign / verify (usage even without local keygen) ----
-  - id: cryptoscan-rsa-usage-cryptography
+  - id: cryptohound-rsa-usage-cryptography
     languages: [python]
     severity: WARNING
     message: >-

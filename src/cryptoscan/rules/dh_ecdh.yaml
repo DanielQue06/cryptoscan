@@ -1,5 +1,5 @@
 rules:
-  - id: cryptoscan-dh-cryptography
+  - id: cryptohound-dh-cryptography
     languages: [python]
     severity: WARNING
     message: >-
@@ -17,7 +17,7 @@ rules:
           - pattern: cryptography.hazmat.primitives.asymmetric.dh.generate_parameters(...)
           - pattern: cryptography.hazmat.primitives.asymmetric.dh.DHParameterNumbers(...)
 
-  - id: cryptoscan-ecdh-cryptography
+  - id: cryptohound-ecdh-cryptography
     languages: [python]
     severity: WARNING
     message: >-
@@ -32,7 +32,7 @@ rules:
     patterns:
       - pattern: cryptography.hazmat.primitives.asymmetric.ec.ECDH(...)
 
-  - id: cryptoscan-x25519-x448-cryptography
+  - id: cryptohound-x25519-x448-cryptography
     languages: [python]
     severity: WARNING
     message: >-

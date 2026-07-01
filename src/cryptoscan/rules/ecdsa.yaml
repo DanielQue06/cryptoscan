@@ -1,5 +1,5 @@
 rules:
-  - id: cryptoscan-ecdsa-keygen-cryptography
+  - id: cryptohound-ecdsa-keygen-cryptography
     languages: [python]
     severity: WARNING
     message: >-
@@ -15,7 +15,7 @@ rules:
     patterns:
       - pattern: cryptography.hazmat.primitives.asymmetric.ec.generate_private_key(...)
 
-  - id: cryptoscan-ecdsa-sign-cryptography
+  - id: cryptohound-ecdsa-sign-cryptography
     languages: [python]
     severity: WARNING
     message: >-
@@ -30,7 +30,7 @@ rules:
     patterns:
       - pattern: cryptography.hazmat.primitives.asymmetric.ec.ECDSA(...)
 
-  - id: cryptoscan-ecdsa-keygen-ecdsa-lib
+  - id: cryptohound-ecdsa-keygen-ecdsa-lib
     languages: [python]
     severity: WARNING
     message: >-

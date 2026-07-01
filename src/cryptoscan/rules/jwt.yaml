@@ -2,7 +2,7 @@ rules:
   # JWT algorithms that imply RSA or EC under the hood.
   #   RS*/PS* -> RSA, ES* -> ECDSA, EdDSA -> Ed25519/Ed448.
   # HS* (HMAC) is symmetric and NOT flagged.
-  - id: cryptoscan-jwt-asymmetric-alg
+  - id: cryptohound-jwt-asymmetric-alg
     languages: [python]
     severity: WARNING
     message: >-

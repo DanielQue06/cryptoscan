@@ -1,5 +1,5 @@
 rules:
-  - id: cryptoscan-elgamal-pycryptodome
+  - id: cryptohound-elgamal-pycryptodome
     languages: [python]
     severity: WARNING
     message: >-

@@ -45,9 +45,9 @@ def test_cbom_carries_quantum_flag_and_severity(assets):
     data = json.loads(to_json(bom))
     for c in data["components"]:
         names = {p["name"]: p.get("value") for p in c.get("properties", [])}
-        assert names.get("cryptoscan:quantum_vulnerable") == "true"
-        assert "cryptoscan:severity" in names
-        assert names.get("cryptoscan:quantum_reason")
+        assert names.get("cryptohound:quantum_vulnerable") == "true"
+        assert "cryptohound:severity" in names
+        assert names.get("cryptohound:quantum_reason")
 
 
 def test_write_cbom_roundtrips(tmp_path, assets):

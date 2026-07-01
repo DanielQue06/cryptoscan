@@ -1,5 +1,5 @@
 rules:
-  - id: cryptoscan-rsa-paramiko
+  - id: cryptohound-rsa-paramiko
     languages: [python]
     severity: WARNING
     message: "Paramiko RSA host/user key. RSA is quantum-vulnerable."
@@ -16,7 +16,7 @@ rules:
           - pattern: paramiko.RSAKey.from_private_key_file(...)
           - pattern: paramiko.RSAKey.from_private_key(...)
 
-  - id: cryptoscan-dsa-paramiko
+  - id: cryptohound-dsa-paramiko
     languages: [python]
     severity: WARNING
     message: "Paramiko DSA key. DSA is quantum-vulnerable."
@@ -33,7 +33,7 @@ rules:
           - pattern: paramiko.DSSKey.from_private_key_file(...)
           - pattern: paramiko.DSSKey.from_private_key(...)
 
-  - id: cryptoscan-ecdsa-paramiko
+  - id: cryptohound-ecdsa-paramiko
     languages: [python]
     severity: WARNING
     message: "Paramiko ECDSA key. EC discrete log is quantum-vulnerable."
@@ -50,7 +50,7 @@ rules:
           - pattern: paramiko.ECDSAKey.from_private_key_file(...)
           - pattern: paramiko.ECDSAKey.from_private_key(...)
 
-  - id: cryptoscan-eddsa-paramiko
+  - id: cryptohound-eddsa-paramiko
     languages: [python]
     severity: WARNING
     message: "Paramiko Ed25519 key. Edwards-curve discrete log is quantum-vulnerable."

@@ -2,7 +2,7 @@ rules:
   # Loading an asymmetric private key implies ownership of RSA/DSA/EC/Ed key
   # material — all classical and quantum-vulnerable. The specific family is not
   # statically knowable here, so the algorithm is reported as generic.
-  - id: cryptoscan-asymmetric-key-load-cryptography
+  - id: cryptohound-asymmetric-key-load-cryptography
     languages: [python]
     severity: WARNING
     message: >-

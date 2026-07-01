@@ -36,7 +36,7 @@ _PRIMITIVE_MAP = {
     "library": CryptoPrimitive.OTHER,
 }
 
-_NS = "cryptoscan"
+_NS = "cryptohound"
 
 
 def _algorithm_props(asset: CryptoAsset) -> AlgorithmProperties | None:

@@ -1,5 +1,5 @@
 rules:
-  - id: cryptoscan-eddsa-keygen-cryptography
+  - id: cryptohound-eddsa-keygen-cryptography
     languages: [python]
     severity: WARNING
     message: >-
@@ -17,7 +17,7 @@ rules:
           - pattern: cryptography.hazmat.primitives.asymmetric.ed25519.Ed25519PrivateKey.generate(...)
           - pattern: cryptography.hazmat.primitives.asymmetric.ed448.Ed448PrivateKey.generate(...)
 
-  - id: cryptoscan-eddsa-keygen-pynacl
+  - id: cryptohound-eddsa-keygen-pynacl
     languages: [python]
     severity: WARNING
     message: >-

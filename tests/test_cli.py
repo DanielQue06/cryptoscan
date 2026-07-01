@@ -77,6 +77,6 @@ def test_deps_off_by_default(tmp_path):
         p.get("value") == "dependency"
         for c in data.get("components", [])
         for p in c.get("properties", [])
-        if p["name"] == "cryptoscan:detection"
+        if p["name"] == "cryptohound:detection"
     )
     assert not props_have_dep
